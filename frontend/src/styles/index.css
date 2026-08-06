@@ -1,0 +1,114 @@
+:root {
+  --color-bg: #fafafa;
+  --color-text: #1c1c1c;
+  --color-primary: #2f6f4f;
+  --color-primary-dark: #244f39;
+  --color-border: #ddd;
+  --color-error: #c0392b;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  background: #fff;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.navbar-brand { font-weight: 700; text-decoration: none; color: var(--color-text); }
+
+.navbar-links { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+.navbar-links a { text-decoration: none; color: var(--color-text); }
+
+.link-button {
+  background: none; border: none; cursor: pointer; font: inherit;
+  color: var(--color-error); padding: 0;
+}
+
+main { max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+.page-status { padding: 2rem 0; text-align: center; color: #666; }
+
+.auth-page { display: flex; justify-content: center; padding-top: 2rem; }
+
+.auth-form { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; max-width: 400px; }
+.auth-form label { font-size: 0.85rem; margin-top: 0.5rem; }
+.auth-form input {
+  padding: 0.6rem; border: 1px solid var(--color-border); border-radius: var(--radius); font-size: 1rem;
+}
+.auth-form button {
+  margin-top: 1rem; padding: 0.7rem; background: var(--color-primary); color: white;
+  border: none; border-radius: var(--radius); cursor: pointer; font-size: 1rem;
+}
+.auth-form button:hover:not(:disabled) { background: var(--color-primary-dark); }
+.auth-form button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.form-error { color: var(--color-error); font-size: 0.9rem; }
+.form-footnote { font-size: 0.85rem; text-align: center; margin-top: 1rem; }
+
+.cta-button {
+  display: inline-block; margin-top: 1rem; padding: 0.7rem 1.2rem;
+  background: var(--color-primary); color: white; border-radius: var(--radius); text-decoration: none;
+}
+
+.search-bar { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.search-bar input, .search-bar select {
+  padding: 0.6rem; border: 1px solid var(--color-border); border-radius: var(--radius);
+}
+.search-bar input { flex: 1; min-width: 200px; }
+.search-bar button {
+  padding: 0.6rem 1rem; background: var(--color-primary); color: white;
+  border: none; border-radius: var(--radius); cursor: pointer;
+}
+
+.restaurant-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+.restaurant-card {
+  border: 1px solid var(--color-border); border-radius: var(--radius); padding: 1rem;
+  background: #fff; display: flex; gap: 1rem; align-items: center;
+}
+.restaurant-card h3 { margin: 0 0 0.25rem; }
+.restaurant-card a { text-decoration: none; color: var(--color-text); }
+.restaurant-thumb { width: 80px; height: 80px; object-fit: cover; border-radius: var(--radius); flex-shrink: 0; }
+.restaurant-hero { width: 100%; max-height: 280px; object-fit: cover; border-radius: var(--radius); margin: 1rem 0; }
+
+.tag {
+  display: inline-block; margin-top: 0.5rem; padding: 0.15rem 0.5rem;
+  background: #eef5ef; color: var(--color-primary-dark); border-radius: 999px; font-size: 0.75rem;
+}
+
+.pagination { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+.pagination button {
+  padding: 0.4rem 0.8rem; border: 1px solid var(--color-border); background: #fff;
+  border-radius: var(--radius); cursor: pointer;
+}
+.pagination button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.section { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border); }
+
+.image-uploader { display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start; }
+.image-preview { width: 160px; height: 160px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--color-border); }
+
+.product-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.product-card { border: 1px solid var(--color-border); border-radius: var(--radius); padding: 0.75rem; background: #fff; }
+
+.inline-form { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.inline-form input {
+  padding: 0.5rem; border: 1px solid var(--color-border); border-radius: var(--radius); flex: 1; min-width: 140px;
+}
+.inline-form button {
+  padding: 0.5rem 1rem; background: var(--color-primary); color: white; border: none;
+  border-radius: var(--radius); cursor: pointer;
+}
