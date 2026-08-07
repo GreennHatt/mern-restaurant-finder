@@ -41,3 +41,16 @@ jobs:
       - run: npm ci
       - run: npm run lint --if-present
       - run: npm run build
+
+  deploy-backend:
+    needs: backend
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: trigger backend deploy hook
+        run: |
+          if [ -n "${{ secrets.BACKEND_DEPLOY_HOOK }}" ]; then
+            curl -X POST "${{ secrets.BACKEND_DEPLOY_HOOK }}"
+          else
+            echo "BACKEND_DEPLOY_HOOK secret not set, skipping deploy trigger"
+          fi
